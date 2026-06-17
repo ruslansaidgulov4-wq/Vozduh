@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Воздухан Нурчик</title>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #b8e4ff 0%, #dff2ff 40%, #ffffff 100%);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ── Пузырьки ── */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(135,210,255,0.35));
+      border: 1.5px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      10%  { opacity: 0.8; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+    }
+
+    /* Generate 18 bubbles with staggered sizes/speeds/positions */
+    .bubble:nth-child(1)  { left: 5%;  width: 28px; height: 28px; animation-duration: 8s;  animation-delay: 0s;    }
+    .bubble:nth-child(2)  { left: 12%; width: 18px; height: 18px; animation-duration: 11s; animation-delay: 1.5s;  }
+    .bubble:nth-child(3)  { left: 21%; width: 40px; height: 40px; animation-duration: 9s;  animation-delay: 0.7s;  }
+    .bubble:nth-child(4)  { left: 30%; width: 14px; height: 14px; animation-duration: 13s; animation-delay: 3s;    }
+    .bubble:nth-child(5)  { left: 38%; width: 32px; height: 32px; animation-duration: 10s; animation-delay: 2s;    }
+    .bubble:nth-child(6)  { left: 47%; width: 22px; height: 22px; animation-duration: 7s;  animation-delay: 0.3s;  }
+    .bubble:nth-child(7)  { left: 55%; width: 50px; height: 50px; animation-duration: 12s; animation-delay: 4s;    }
+    .bubble:nth-child(8)  { left: 63%; width: 16px; height: 16px; animation-duration: 9.5s;animation-delay: 1s;    }
+    .bubble:nth-child(9)  { left: 70%; width: 36px; height: 36px; animation-duration: 11s; animation-delay: 2.5s;  }
+    .bubble:nth-child(10) { left: 78%; width: 20px; height: 20px; animation-duration: 8.5s;animation-delay: 0.5s;  }
+    .bubble:nth-child(11) { left: 85%; width: 44px; height: 44px; animation-duration: 10s; animation-delay: 3.5s;  }
+    .bubble:nth-child(12) { left: 93%; width: 12px; height: 12px; animation-duration: 14s; animation-delay: 1.2s;  }
+    .bubble:nth-child(13) { left: 8%;  width: 24px; height: 24px; animation-duration: 9s;  animation-delay: 6s;    }
+    .bubble:nth-child(14) { left: 25%; width: 16px; height: 16px; animation-duration: 12s; animation-delay: 5s;    }
+    .bubble:nth-child(15) { left: 42%; width: 38px; height: 38px; animation-duration: 10s; animation-delay: 7s;    }
+    .bubble:nth-child(16) { left: 60%; width: 10px; height: 10px; animation-duration: 8s;  animation-delay: 4.5s;  }
+    .bubble:nth-child(17) { left: 75%; width: 28px; height: 28px; animation-duration: 11s; animation-delay: 6.5s;  }
+    .bubble:nth-child(18) { left: 90%; width: 20px; height: 20px; animation-duration: 9s;  animation-delay: 2.8s;  }
+
+    /* ── Главная карточка ── */
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 64px 56px 52px;
+      max-width: 680px;
+      width: 90%;
+      background: rgba(255,255,255,0.55);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 32px;
+      backdrop-filter: blur(18px);
+      box-shadow:
+        0 8px 40px rgba(80,170,230,0.18),
+        0 2px 0 rgba(255,255,255,0.8) inset;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #5cb0e0;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Russo One', sans-serif;
+      font-size: clamp(2.6rem, 8vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #1a7ab8 0%, #38bdf8 60%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #7dd3fc);
+      border-radius: 99px;
+      margin: 28px auto;
+    }
+
+    .proclamation {
+      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
+      font-weight: 900;
+      color: #1e4a6e;
+      line-height: 1.4;
+    }
+
+    .proclamation em {
+      font-style: normal;
+      color: #0ea5e9;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 36px;
+      padding: 10px 24px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 18px rgba(14,165,233,0.35);
+    }
+
+    .badge::before { content: '💨'; font-size: 1rem; }
+
+    /* Облачка-декор */
+    .cloud {
+      position: fixed;
+      z-index: 1;
+      opacity: 0.35;
+      pointer-events: none;
+      filter: blur(1px);
+    }
+
+    .cloud svg { display: block; }
+
+    .cloud-1 { top: 8%;  left: -60px; animation: driftRight 40s linear infinite; }
+    .cloud-2 { top: 22%; right: -80px; animation: driftLeft 55s linear infinite; }
+    .cloud-3 { top: 70%; left: -40px; animation: driftRight 70s linear infinite 5s; }
+
+    @keyframes driftRight {
+      from { transform: translateX(0); }
+      to   { transform: translateX(110vw); }
+    }
+    @keyframes driftLeft {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-110vw); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bubble, .card, .cloud { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Пузырьки воздуха -->
+  <div class="bubbles" aria-hidden="true">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  </div>
+
+  <!-- Плывущие облака -->
+  <div class="cloud cloud-1" aria-hidden="true">
+    <svg width="200" height="80" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="55" rx="90" ry="25" fill="#87ceeb"/>
+      <ellipse cx="70"  cy="40" rx="48" ry="34" fill="#87ceeb"/>
+      <ellipse cx="130" cy="44" rx="42" ry="30" fill="#87ceeb"/>
+      <ellipse cx="100" cy="30" rx="36" ry="30" fill="#87ceeb"/>
+    </svg>
+  </div>
+  <div class="cloud cloud-2" aria-hidden="true">
+    <svg width="140" height="60" viewBox="0 0 140 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="70" cy="42" rx="64" ry="18" fill="#b0d8f5"/>
+      <ellipse cx="50" cy="30" rx="34" ry="24" fill="#b0d8f5"/>
+      <ellipse cx="90" cy="33" rx="30" ry="22" fill="#b0d8f5"/>
+      <ellipse cx="70" cy="22" rx="24" ry="22" fill="#b0d8f5"/>
+    </svg>
+  </div>
+  <div class="cloud cloud-3" aria-hidden="true">
+    <svg width="160" height="64" viewBox="0 0 160 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="80" cy="48" rx="74" ry="16" fill="#c4e8ff"/>
+      <ellipse cx="58" cy="34" rx="40" ry="28" fill="#c4e8ff"/>
+      <ellipse cx="108" cy="38" rx="36" ry="24" fill="#c4e8ff"/>
+      <ellipse cx="80" cy="24" rx="30" ry="26" fill="#c4e8ff"/>
+    </svg>
+  </div>
+
+  <!-- Карточка -->
+  <main class="card" role="main">
+    <p class="eyebrow">официальный сайт</p>
+    <h1>Воздухан<br>Нурчик</h1>
+    <div class="divider"></div>
+    <p class="proclamation">
+      <em>Нурчик</em> — главный воздухан.<br>
+      Никто не дышит воздухом лучше него.
+    </p>
+    <div class="badge">Звание подтверждено</div>
+  </main>
+
+</body>
+</html>
